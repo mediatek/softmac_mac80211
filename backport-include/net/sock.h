@@ -23,7 +23,8 @@ static inline void backport_sk_error_report(struct sock *sk)
 #define sk_error_report(sk) LINUX_BACKPORT(sk_error_report(sk))
 #endif /* <= 5.14 */
 
-#if LINUX_VERSION_IS_LESS(6,16,0)
+#if LINUX_VERSION_IS_LESS(6,16,0) &&	\
+	!LINUX_VERSION_IN_RANGE(6,12,121, 6,13,0)
 static inline bool
 sk_requests_wifi_status(struct sock *sk)
 {
